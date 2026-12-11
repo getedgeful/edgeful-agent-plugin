@@ -1,13 +1,15 @@
 {
   "name": "edgeful",
+  "displayName": "edgeful",
   "version": "0.1.0",
   "description": "query edgeful's futures and stock trading reports and discovery scans, build and save custom reports, run strategy optimizations, and manage your edgeful settings, watchlists and templates from your AI agent.",
   "author": {
-    "name": "edgeful",
-    "url": "https://www.edgeful.com"
+    "name": "edgeful"
   },
+  "logo": "https://raw.githubusercontent.com/getedgeful/edgeful-agent-plugin/80a3096a7a0a04fa6fd8b1252452977da86c46f3/assets/logo.png",
   "homepage": "https://www.edgeful.com/docs/getting-started/set-up-mcp",
   "repository": "https://github.com/getedgeful/edgeful-agent-plugin",
   "license": "MIT",
+  "mcpServers": "./.mcp.json",
   "keywords": ["trading", "futures", "stocks", "market-data", "backtesting", "mcp"]
 }
