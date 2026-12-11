@@ -1,6 +1,6 @@
 # edgeful agent plugin
 
-connects your AI agent to the edgeful MCP server (`https://api.edgeful.com/mcp`). query the report catalog and discovery scans, build and save custom reports, and manage your account settings, report customizations and templates from your AI agent.
+connects your AI agent to the edgeful MCP server (`https://api.edgeful.com/mcp`). query the report catalog and discovery scans, build and save custom reports, run strategy optimizations, and manage your account settings, report customizations and templates from your AI agent.
 
 authentication is OAuth: on first use, your client opens an edgeful sign-in and consent screen. no API key is needed. tool calls require an edgeful account with an API-enabled plan (essential, pro or all access).
 
@@ -26,6 +26,7 @@ the client discovers tools from the server when it connects. new tools and fixes
 | `save_custom_report` | publish a reviewed draft to my custom reports | yes |
 | `list_custom_reports` | list your saved reports | no |
 | `get_custom_report_latest_result` | read the latest stored result without running | no |
+| `get_custom_report_run` | read one saved-report run by id: its status, then its rows 100 at a time | no |
 | `delete_custom_report` | delete a saved report | yes |
 | `get_account_settings` | read your defaults, sessions, bookmarks, watchlists and templates | no |
 | `list_report_catalog` | list report pages for bookmarks, defaults and templates | no |
@@ -39,12 +40,30 @@ the client discovers tools from the server when it connects. new tools and fixes
 | `list_templates` | list your templates, with the built-in ones as read-only entries | no |
 | `save_template` | create or update a report template | yes |
 | `delete_template` | delete a template | yes |
+| `describe_optimizer` | describe optimizer strategies, inputs, limits and a request template (all access) | no |
+| `list_optimizer_records` | search optimizer templates or list your runs, saved optimizations and favorites | no |
+| `read_optimizer_result` | read a run's ranked results, settings, trades or chart data | no |
+| `submit_optimizer_job` | start one background optimizer run on your account (all access) | yes |
+| `get_optimizer_job` | check an optimizer job's status | no |
+| `cancel_optimizer_job` | cancel your pending or running optimizer job | yes |
+| `submit_feedback` | send edgeful a short description of a bug or request, only when you ask | yes |
 
 see [MCP setup](https://www.edgeful.com/docs/getting-started/set-up-mcp) for the current tool list and plan requirements.
 
+## what the tools can change or send
+
+in plain words, beyond reading reports and your account, the tools can:
+
+- **delete**: your saved custom reports (`delete_custom_report`), custom sessions (`delete_custom_session`) and templates (`delete_template`). bookmark and watchlist tools also remove entries you name.
+- **publish to your account**: save a custom report draft to **my custom reports** (`save_custom_report`), and create or change your settings, watchlists, bookmarks, sessions, report customizations and templates.
+- **start and cancel jobs**: start an optimizer run on edgeful's servers (`submit_optimizer_job`) and cancel your own run (`cancel_optimizer_job`). runs count against your optimizer quota.
+- **send**: `submit_feedback` sends edgeful a short description of a bug, missing feature or confusing behavior, for manual review. your agent calls it only when you ask to send feedback, or after it offers and you agree. it never sends your conversation, its history or a summary of it.
+
+none of the tools pay, move money, place trades or change who can access your account. every change stays inside your edgeful account and needs write permission (below).
+
 ## writes and account changes
 
-writes are enabled by default. in the [API dashboard](https://www.edgeful.com/api-dashboard), **let Claude write to your account** controls custom-report and settings writes. **connected Claude** applies to OAuth connections, including this plugin; **this API key** applies to clients using that key. turning writes off keeps read tools available.
+writes are enabled by default. in the [API dashboard](https://www.edgeful.com/api-dashboard), **let Claude write to your account** controls custom-report, settings, optimizer and feedback writes. **connected Claude** applies to OAuth connections, including this plugin; **this API key** applies to clients using that key. turning writes off keeps read tools available.
 
 custom-report builds and revisions use your edgeful AI allowance. runs execute saved code without a model call. review the report's methodology and sample before asking your agent to save it. saved reports appear under **my custom reports** in edgeful AI, marked **built via API**. see [build and save a custom report](https://www.edgeful.com/docs/getting-started/build-custom-reports) for the workflow and limits.
 
