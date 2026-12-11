@@ -75,6 +75,10 @@ reload the edgeful app after changing settings through your agent. an older open
 - "add ES and NQ to my futures watchlist"
 - "show me my saved report templates"
 
+## help and policies
+
+[support](https://help.edgeful.com) · [privacy policy](https://www.edgeful.com/privacy-policy) · [terms of service](https://www.edgeful.com/terms)
+
 ## license
 
 MIT
