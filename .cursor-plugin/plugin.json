@@ -9,6 +9,5 @@
   "homepage": "https://www.edgeful.com/docs/getting-started/set-up-mcp",
   "repository": "https://github.com/getedgeful/edgeful-agent-plugin",
   "license": "MIT",
-  "logo": ".claude-plugin/icon.png",
   "keywords": ["trading", "futures", "stocks", "market-data", "backtesting", "mcp"]
 }
