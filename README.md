@@ -4,7 +4,7 @@ connects your AI agent to the edgeful MCP server (`https://api.edgeful.com/mcp`)
 
 authentication is OAuth: on first use, your client opens an edgeful sign-in and consent screen. no API key is needed. tool calls require an edgeful account with an API-enabled plan (essential, pro or all access).
 
-ships three manifests side by side: the portable [Agent Plugins](https://agent-plugins.org) format for any client that supports the standard, a [Cursor plugin](https://cursor.com/docs/reference/plugins) manifest that Cursor reads instead because it carries the logo, and a [Claude plugin](https://claude.com/docs/plugins/build) manifest read by claude.ai, the Claude desktop app, Cowork, and Claude Code. all three point at the same MCP server. keep their name, version, description and links the same when editing any of them.
+ships three manifests side by side: the portable [Agent Plugins](https://agent-plugins.org) format for any client that supports the standard, a [Cursor plugin](https://cursor.com/docs/reference/plugins) manifest, and a [Claude plugin](https://claude.com/docs/plugins/build) manifest read by claude.ai, the Claude desktop app, Cowork, and Claude Code. all three point at the same MCP server. keep their name, version, description and links the same when editing any of them.
 
 ## what this plugin does
 
@@ -118,7 +118,7 @@ to test against a non-production API, change `url` in `mcp.json`.
 ## files
 
 - `plugin.json` - plugin manifest (Agent Plugins format)
-- `.cursor-plugin/plugin.json` - Cursor plugin manifest, with the logo
+- `.cursor-plugin/plugin.json` - Cursor plugin manifest
 - `mcp.json` - Cursor MCP server declaration
 - `.claude-plugin/plugin.json` - Claude plugin manifest
 - `.mcp.json` - Claude MCP server declaration
